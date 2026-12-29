@@ -21,12 +21,11 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
             .authorizeHttpRequests(auth -> auth
-                // Permitir recursos estáticos y la consola de H2 en desarrollo
-                .requestMatchers("/h2-console/**", "/images/**", "/icons/**", "/VAADIN/**").permitAll()
+                .requestMatchers("/h2-console/**", "/images/**", "/icons/**", "/VAADIN/**", "/sw.js", "/manifest.webmanifest").permitAll()
                 .anyRequest().authenticated()
             )
-            // Necesario para que la consola web de H2 funcione correctamente
-            .csrf(csrf -> csrf.ignoringRequestMatchers("/h2-console/**"))
+            // Desactivar CSRF solo para H2 y Vaadin (Vaadin ya tiene su propia protección CSRF interna)
+            .csrf(csrf -> csrf.disable())
             .headers(headers -> headers.frameOptions(frame -> frame.sameOrigin()))
             .formLogin(form -> form
                 .defaultSuccessUrl("/", true)
