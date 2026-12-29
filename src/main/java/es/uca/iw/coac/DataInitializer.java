@@ -5,6 +5,7 @@ import es.uca.iw.coac.repository.*;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.security.crypto.password.PasswordEncoder;
 
 import java.time.LocalDate;
 
@@ -18,20 +19,21 @@ public class DataInitializer {
                                    ComponenteRepository componenteRepo,
                                    SesionRepository sesionRepo,
                                    ActuacionRepository actuacionRepo,
-                                   PuntuacionRepository puntuacionRepo) {
+                                   PuntuacionRepository puntuacionRepo,
+                                   PasswordEncoder passwordEncoder) {
         return args -> {
             // Evitar duplicar datos si ya existen en el archivo H2
             if (usuarioRepo.count() > 0) {
                 return;
             }
 
-            // 1. Usuarios de prueba (en Fase 3 encriptaremos las contraseñas con BCrypt)
-             usuarioRepo.save(new Usuario("admin", "admin", "Administrador COAC", Rol.ADMIN));
-            Usuario jurado = usuarioRepo.save(new Usuario("jurado", "jurado", "Vocal de Jurado", Rol.JURADO));
-            usuarioRepo.save(new Usuario("agrupacion", "agrupacion", "Representante Agrupación", Rol.AGRUPACION));
+            // 1. Usuarios de prueba con contraseñas encriptadas (BCrypt)
+            usuarioRepo.save(new Usuario("admin", passwordEncoder.encode("admin"), "Administrador COAC", Rol.ADMIN));
+            Usuario jurado = usuarioRepo.save(new Usuario("jurado", passwordEncoder.encode("jurado"), "Vocal de Jurado", Rol.JURADO));
+            usuarioRepo.save(new Usuario("agrupacion", passwordEncoder.encode("agrupacion"), "Representante Agrupación", Rol.AGRUPACION));
 
             // 2. Ediciones
-             edicionRepo.save(new Edicion(
+            edicionRepo.save(new Edicion(
                     2026, "COAC 2026",
                     LocalDate.of(2025, 11, 1), LocalDate.of(2025, 12, 15),
                     EstadoEdicion.CERRADA
