@@ -22,3 +22,29 @@
 # virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
 hs_err_pid*
 replay_pid*
+
+# Salidas locales y secretos
+/target/
+/data/
+/privado/
+*.mv.db
+*.trace.db
+.env*
+/application*.properties
+/application*.yml
+/.idea/
+*.iml
+/node_modules/
+/src/main/frontend/generated/
+/.vscode/
+/.vaadin/
+.attach_pid*
+# Recursos de desarrollo que Vaadin vuelve a generar
+/vite.generated.ts
+/package.json
+/package-lock.json
+/pnpm-lock.yaml
+/tsconfig.json
+/types.d.ts
+/webpack.generated.js
+/vite.config.ts

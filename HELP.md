@@ -1,32 +1,13 @@
-# Getting Started
+# Arranque de COAC Memoria
 
-### Reference Documentation
-For further reference, please consider the following sections:
+Abre en la terminal la carpeta que contiene este fichero y `pom.xml`. Con el JDK 21 seleccionado, ejecuta
 
-* [Official Apache Maven documentation](https://maven.apache.org/guides/index.html)
-* [Spring Boot Maven Plugin Reference Guide](https://docs.spring.io/spring-boot/4.2.1/maven-plugin)
-* [Create an OCI image](https://docs.spring.io/spring-boot/4.2.1/maven-plugin/build-image.html)
-* [Vaadin](https://vaadin.com/docs)
-* [Spring Web](https://docs.spring.io/spring-boot/4.2.1/reference/web/servlet.html)
-* [Spring Data JPA](https://docs.spring.io/spring-boot/4.2.1/reference/data/sql.html#data.sql.jpa-and-spring-data)
-* [Spring Security](https://docs.spring.io/spring-boot/4.2.1/reference/web/spring-security.html)
+```bash
+./mvnw spring-boot:run
+```
 
-### Guides
-The following guides illustrate how to use some features concretely:
+En PowerShell usa `.\mvnw.cmd spring-boot:run`. El servidor pide abrir el navegador al terminar el arranque. Si no se abre automáticamente, entra en [http://localhost:8080/](http://localhost:8080/). Deja la terminal abierta. Las cuentas se explican en el [README](README.md).
 
-* [Creating CRUD UI with Vaadin](https://spring.io/guides/gs/crud-with-vaadin/)
-* [Building a RESTful Web Service](https://spring.io/guides/gs/rest-service/)
-* [Serving Web Content with Spring MVC](https://spring.io/guides/gs/serving-web-content/)
-* [Building REST services with Spring](https://spring.io/guides/tutorials/rest/)
-* [Accessing Data with JPA](https://spring.io/guides/gs/accessing-data-jpa/)
-* [Securing a Web Application](https://spring.io/guides/gs/securing-web/)
-* [Spring Boot and OAuth2](https://spring.io/guides/tutorials/spring-boot-oauth2/)
-* [Authenticating a User with LDAP](https://spring.io/guides/gs/authenticating-ldap/)
-
-### Maven Parent overrides
-
-Due to Maven's design, elements are inherited from the parent POM to the project POM.
-While most of the inheritance is fine, it also inherits unwanted elements like `<license>` and `<developers>` from the parent.
-To prevent this, the project POM contains empty overrides for these elements.
-If you manually switch to a different parent and actually want the inheritance, you need to remove those overrides.
-
+- [Pruebas reproducibles](docs/pruebas.md)
+- [Acceso, copia de seguridad e incidencias frecuentes](docs/despliegue.md)
+- [Guion de demostración](docs/defensa.md)
