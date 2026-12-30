@@ -26,3 +26,8 @@
 - Generar código limpio, compilable y compatible con Java 21, Spring Boot 4 y Vaadin 25.
 - Añadir pruebas unitarias o de integración para la lógica de negocio principal.
 - Recordar siempre que los requisitos definitivos los decide el equipo tras acordarlos con el cliente (profesor).
+
+## Versión candidata
+- La inscripción se representa por la ficha de Agrupacion en una edición. Revisar docs/requisitos.md antes de ampliar el dominio.
+- Ejecutar el objetivo clean verify con Java 21. El recorrido opcional en Java con el perfil e2e se explica en docs/pruebas.md.
+- Mantener fuera de Git las carpetas privado, data, target y los recursos generados por Vaadin.

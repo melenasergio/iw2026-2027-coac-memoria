@@ -27,6 +27,9 @@ public class Edicion {
     @Column(nullable = false, length = 20)
     private EstadoEdicion estado;
 
+    @Column(length = 2000)
+    private String bases;
+
     public Edicion() {
     }
 
@@ -81,5 +84,13 @@ public class Edicion {
 
     public void setEstado(EstadoEdicion estado) {
         this.estado = estado;
+    }
+
+    public String getBases() {
+        return bases;
+    }
+
+    public void setBases(String bases) {
+        this.bases = bases;
     }
 }

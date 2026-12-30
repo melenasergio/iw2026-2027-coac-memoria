@@ -1,0 +1,56 @@
+name: Pruebas y JAR de producción
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Compilar, probar y empaquetar
+        run: bash mvnw -B -ntp clean verify
+      - name: Conservar informes de pruebas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: surefire
+          path: target/surefire-reports/*.xml
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coac-jar
+          path: target/coac-memoria-*.jar
+          if-no-files-found: error
+
+  borrador:
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    needs: verificar
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: coac-jar
+      - name: Preparar borrador de release con el JAR probado
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" ./*.jar --draft --verify-tag \
+            --repo "$GITHUB_REPOSITORY" --title "COAC Memoria $GITHUB_REF_NAME" --generate-notes

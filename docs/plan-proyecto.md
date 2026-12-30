@@ -1,38 +1,37 @@
-# Plan de proyecto — COAC Memoria
+# E3.1 · Plan de proyecto
 
-## 1. Equipo y roles
-| Integrante | Rol principal | Responsabilidades |
-| :--- | :--- | :--- |
-| **Sergio Cabrera** | Product Owner / Desarrollo | Gestión y priorización del backlog, comunicación con el cliente (profesor), análisis, código, pruebas y documentación. |
-| **Rubén García** | Scrum Master / Desarrollo | Seguimiento del proceso, gestión de bloqueos, revisión de PRs, código, pruebas y documentación. |
+## Equipo y responsabilidades
 
-## 2. Roadmap y Sprints
-Debido al plazo de entrega (antes del 7 de enero de 2027), el equipo trabaja en **dos sprints intensivos** registrados como *Milestones* en GitHub:
+| Integrante | Responsabilidad principal | Trabajo compartido |
+| --- | --- | --- |
+| Sergio Cabrera | Product Owner, relación con el cliente y prioridades | Desarrollo, documentación, pruebas y revisión |
+| Rubén García | Scrum Master, seguimiento e impedimentos | Desarrollo, documentación, pruebas y revisión |
 
-* **Hito 0 (Inicio):** Configuración de la forja, `README.md`, `AGENTS.md`, `docs/plan-proyecto.md` y creación de Issues/Milestones.
-* **Sprint 1 — Núcleo y Back-office:** Estructura base Maven/Spring Boot 4/Vaadin 25, seguridad por roles, CRUD de Ediciones, Agrupaciones e Inscripciones, y gestión de sesiones/jurado.
-* **Sprint 2 — Front-office, Calidad y Despliegue:** Parte pública (edición en curso, ficha de agrupación, archivo histórico paginado), pruebas automáticas, verificación de tácticas de calidad, generación de Release `.jar` y despliegue en AWS.
-* **Hito final:** Entrega completa, documentación final en `docs/` y defensa de 20 minutos.
+## Planificación
 
-## 3. Eventos de Scrum
-* **Planificación de Sprint:** Al inicio de cada sprint se seleccionan y asignan los Issues del Milestone.
-* **Daily Scrum (15 min):** Sincronización diaria rápida (qué hice ayer, qué hago hoy, qué me bloquea).
-* **Review y Retrospectiva:** Al cerrar cada sprint se prueba el incremento completo, se actualiza este plan y se revisan mejoras.
+El plan inicial del equipo fijaba como objetivo interno terminar antes del 7 de enero de 2027, con dos iteraciones intensivas. Confirmar con el profesor la fecha oficial y la duración de las iteraciones. El enunciado orienta a sprints de dos a tres semanas. La tabla describe el plan, sin dar por celebrados eventos ni por creados hitos en GitHub.
 
-## 4. Modelo de trabajo en GitHub
-* **Fuente única de verdad:** Todo se gestiona en `iw2026-2027-coac-memoria`.
-* **Issues:** Cada historia de usuario o tarea técnica tiene su propio Issue.
-* **Ramas y Pull Requests:** Cada Issue se desarrolla en una rama independiente y se integra en `main` mediante Pull Request revisado por el otro compañero.
-* **Documentación:** Versionada en `docs/` en formato Markdown.
+| Hito | Incremento previsto | Evidencia para cerrarlo |
+| --- | --- | --- |
+| Inicio | Equipo, entorno, forja y plan | README, AGENTS, plan y acceso docente |
+| Sprint 1 | Ediciones, acceso por perfiles e inscripciones | Historias con criterios, revisión de cambios y pruebas de permisos |
+| Sprint 2 | Calendario, actuaciones, jurado, archivo, pruebas y despliegue | Recorrido en navegador, validación del cliente y JAR probado |
+| Final | Publicación y defensa | Release, URL accesible y credenciales entregadas por canal privado |
 
-## 5. Definición de Done (DoD)
-Una funcionalidad se considera terminada únicamente cuando:
-1. Funciona de punta a punta (interfaz Vaadin, lógica de servicio y persistencia en BD).
-2. Compila sin errores con `mvn clean package`.
-3. Tiene pruebas automáticas asociadas que pasan correctamente.
-4. El Pull Request ha sido revisado e integrado en `main`.
-5. La documentación afectada en `docs/` está actualizada.
+## Trabajo del equipo
 
-## 6. Acuerdos del equipo y uso de IA
-* **Reparto equilibrado:** Ambos integrantes contribuyen en código, pruebas y documentación.
-* **Uso responsable de IA:** Se utilizan asistentes de IA para agilizar el desarrollo de código base, vistas y documentación, pero cada integrante revisa, comprende y responde de cada commit que firma.
+Al planificar, el Product Owner prioriza historias con criterios de aceptación y el equipo acuerda qué cabe en la iteración. Registrar cada tarea en una issue y agruparlas con un milestone. En la reunión diaria de 15 minutos, revisar avances, próximos pasos e impedimentos. En la revisión, mostrar el incremento al cliente, anotar decisiones y ajustar los requisitos. En la retrospectiva, escoger una mejora y actualizar este documento.
+
+Crear una rama `feature/` o `fix/` por cambio. Enlazar la issue en la pull request y pedir al otro integrante que pruebe y revise el resultado. Documentar las decisiones de dominio con fecha y autor. Cada integrante debe poder explicar, ejecutar y modificar el código que presenta.
+
+## Definición de terminado
+
+- Interfaz, servicio y persistencia satisfacen los criterios de aceptación.
+- `clean verify` pasa y se ha probado el recorrido afectado, incluido al menos un caso de error.
+- Las pruebas y la documentación reflejan los cambios. Se han excluido secretos y datos locales.
+- El otro integrante ha revisado la pull request y el equipo ha integrado la versión acordada.
+- Para un hito de entrega, se ha probado el JAR publicado desde otro equipo.
+
+## Trabajo pendiente de revisión
+
+Priorizar la comprobación de accesos y la validación de reglas provisionales, la revisión de las pruebas, el despliegue y el ensayo de la defensa. Registrar el trabajo real pendiente en la forja. Las revisiones y retrospectivas deben documentarse cuando tengan lugar.

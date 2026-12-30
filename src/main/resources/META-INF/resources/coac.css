@@ -1,0 +1,91 @@
+html {
+  --lumo-primary-color: #00685e;
+  --lumo-primary-text-color: #00625a;
+  --lumo-primary-color-10pct: #00756815;
+  --lumo-primary-color-50pct: #00756877;
+  --lumo-body-text-color: #19353a;
+  --lumo-header-text-color: #12363b;
+  --lumo-border-radius-m: .65rem;
+  --lumo-font-family: "Segoe UI", system-ui, sans-serif;
+  --vaadin-app-layout-drawer-width: 15rem;
+}
+body { background:#f7f7f3; }
+vaadin-app-layout::part(navbar) { background:#fff; padding: .3rem 1rem .3rem .4rem; gap:.75rem; }
+vaadin-app-layout::part(drawer) { background:#fff; }
+.marca { margin-right:auto; font:bold 1.4rem Georgia,serif; color:#064e49; letter-spacing:-.03em; }
+.menu { padding:1.75rem .9rem; }
+.menu > span { display:block; margin:0 .7rem 1.25rem; }
+vaadin-side-nav-item::part(link) { padding:.85rem; }
+vaadin-side-nav-item[current]::part(link) { color:#00594e; background:#e4f2ee; font-weight:650; }
+.pagina { display:block; width:min(100%, 78rem); padding:clamp(1rem, 3.2vw, 3rem); margin:auto; box-sizing:border-box; }
+.pagina > * { max-width:100%; }
+.pagina h1, .pagina h2, .tarjeta h3 { font-family:Georgia,serif; letter-spacing:-.025em; }
+.pagina h1 { font-size:clamp(2rem,4vw,2.7rem); margin:0 0 .45rem; line-height:1.1; }
+.pagina h2 { margin:2rem 0 1rem; font-size:1.65rem; }
+.pagina h3 { font-size:1.35rem; margin:.45rem 0 .25rem; }
+.pagina p { margin:.4rem 0 .85rem; line-height:1.55; }
+.pagina vaadin-grid { margin:1.2rem 0; background:white; border-radius:.75rem; }
+.etiqueta { font-weight:700; color:#007166; font-size:.75rem; text-transform:uppercase; letter-spacing:.09em; }
+.portada { background:#073e40; color:white; padding:clamp(1.6rem,4.2vw,3rem); border-radius:1.1rem; position:relative; isolation:isolate; overflow:hidden; }
+.portada::after { content:""; position:absolute; width:24rem; aspect-ratio:1; top:-5rem; right:-6rem; border-radius:50%; z-index:-1;
+  background:radial-gradient(circle,#f9c663 0 20%,#073e40 20.25% 24%,transparent 24.25%),
+  repeating-conic-gradient(from 25deg,#f3a268 0 5deg,#073e40 5.2deg 10deg,#62b7a9 10.2deg 15deg,#073e40 15.2deg 20deg); }
+.portada .etiqueta { color:#ffce85; letter-spacing:.16em; }
+.portada h1 { margin:.65rem 0; font-size:clamp(2.4rem,4.6vw,4.2rem); color:#fff9e9; }
+.portada p { margin:0; color:#e7f3ee; }
+.fila { display:flex; flex-wrap:wrap; align-items:center; gap:.75rem 1.1rem; margin:1rem 0; }
+.fila > * { max-width:100%; }
+.tarjetas { display:grid; gap:1rem; grid-template-columns:repeat(auto-fill,minmax(min(100%,15.5rem),1fr)); }
+.tarjeta { background:#fff; border:1px solid #dfe5df; border-radius:.95rem; padding:1.3rem; overflow-wrap:anywhere; }
+.tarjeta { display:flex; flex-direction:column; align-items:flex-start; }
+.tarjeta p { color:#53666a; font-size:.94rem; }
+.tarjeta vaadin-button { margin-top:auto; }
+.premio { margin:0 0 1rem; color:#784009; background:#fff1d2; padding:.2rem .55rem; border-radius:.4rem; font-size:.84rem; }
+.multilinea { white-space:pre-wrap; overflow-wrap:anywhere; }
+@media(max-width:1190px) { .portada::after { right:-13rem; opacity:.5; } }
+@media(max-width:800px) { .portada::after { right:-16rem; opacity:.22; } }
+@media(max-width:520px) {
+  .marca { font-size:1.05rem; }
+  vaadin-app-layout::part(navbar) { padding-right:.5rem; gap:.35rem; }
+  .fila > vaadin-combo-box, .fila > vaadin-text-field { width:100%; }
+}
+/* Tablas públicas y detalle de sesión */
+.tabla-publica { margin-top:1rem; background:white; border:1px solid #dce5df; border-radius:.9rem; overflow-x:auto; }
+.tabla-publica table { border-collapse:collapse; text-align:left; width:100%; font-size:.94rem; font-variant-numeric:tabular-nums; }
+.tabla-publica th { background:#e9f1ed; color:#18443e; font-weight:650; }
+.tabla-publica td, .tabla-publica th { padding:.85rem 1rem; overflow-wrap:anywhere; }
+.tabla-publica td { border-top:1px solid #e6ece9; }
+.tabla-publica tr:hover td { background:#f6faf8; }
+.tabla-publica small { display:block; font-size:.82rem; color:#53666a; }
+.tabla-publica vaadin-button { margin:0; font-size:.92rem; }
+.tabla-publica .enlace-ficha { color:#00655b; background:none; padding:0; height:auto; min-width:0; font-weight:650; text-align:left; white-space:normal; }
+.tabla-publica .enlace-ficha::part(label) { white-space:normal; }
+.tabla-publica td[data-campo="Puntuación media"] { color:#00594e; font-size:1.04rem; font-weight:700; }
+.tabla-publica .publicado, .tabla-publica .pendiente { display:inline-block; padding:.25rem .55rem; font-size:.8rem; border-radius:.4rem; font-weight:600; }
+.tabla-publica .publicado { background:#def4e9; color:#065846; }
+.tabla-publica .pendiente { background:#fff1d2; color:#794306; }
+.pagina [role="status"] { color:#425e61; font-size:.94rem; }
+.pagina .fila a { text-decoration:underline; text-underline-offset:.25rem; font-weight:550; }
+.fila:has(vaadin-combo-box) { align-items:flex-end; }
+.fila > vaadin-combo-box, .fila > vaadin-text-field { width:12rem; }
+.fila > vaadin-button { margin-bottom:.25rem; }
+@media(max-width:1050px) {
+  .tabla-publica td, .tabla-publica th { padding:.7rem; }
+}
+@media(max-width:850px) {
+  .tabla-publica { background:transparent; border:none; }
+  .tabla-publica table, .tabla-publica tbody, .tabla-publica tr { display:block; width:100%; }
+  .tabla-publica thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  .tabla-publica tr { margin-bottom:.8rem; border-radius:.8rem; border:1px solid #dce5df; background:white; box-sizing:border-box; }
+  .tabla-publica td { display:grid; grid-template-columns:38% minmax(0,1fr); align-items:center; gap:.3rem; padding:.65rem .8rem; }
+  .tabla-publica td:first-child { border-top:0; }
+  .tabla-publica td::before { content:attr(data-campo); color:#53666a; font-weight:500; font-size:.8rem; }
+  .tabla-publica td > * { justify-self:start; max-width:100%; min-width:0; }
+  .tabla-publica td[data-campo="Detalle"] { display:block; }
+  .tabla-publica td[data-campo="Detalle"]::before { display:none; }
+  .tabla-publica td[data-campo="Detalle"] vaadin-button { width:100%; }
+}
+@media(max-width:520px) {
+  .fila > vaadin-combo-box, .fila > vaadin-text-field { width:100%; }
+  .fila { gap:.45rem 1rem; }
+}
