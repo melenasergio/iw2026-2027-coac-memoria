@@ -3,7 +3,10 @@ package es.uca.iw.coac.domain;
 import jakarta.persistence.*;
 
 @Entity
-@Table(name = "actuaciones")
+@Table(name = "actuaciones", uniqueConstraints = {
+    @UniqueConstraint(columnNames = {"sesion_id", "orden"}),
+    @UniqueConstraint(columnNames = {"sesion_id", "agrupacion_id"})
+})
 public class Actuacion {
 
     @Id

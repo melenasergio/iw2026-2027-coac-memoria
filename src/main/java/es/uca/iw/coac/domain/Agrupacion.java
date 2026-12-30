@@ -3,7 +3,10 @@ package es.uca.iw.coac.domain;
 import jakarta.persistence.*;
 
 @Entity
-@Table(name = "agrupaciones")
+@Table(name = "agrupaciones", uniqueConstraints = {
+    @UniqueConstraint(columnNames = {"edicion_id", "nombre"}),
+    @UniqueConstraint(columnNames = {"edicion_id", "representante"})
+})
 public class Agrupacion {
 
     @Id
@@ -17,6 +20,16 @@ public class Agrupacion {
     @Column(nullable = false, length = 20)
     private Modalidad modalidad;
 
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 20)
+    private Categoria categoria = Categoria.ADULTOS;
+
+    @Column(length = 120)
+    private String localidad;
+
+    @Column(length = 120)
+    private String pena;
+
     @Column(name = "autor_letra", length = 120)
     private String autorLetra;
 
@@ -29,6 +42,18 @@ public class Agrupacion {
     @ManyToOne(optional = false)
     @JoinColumn(name = "edicion_id", nullable = false)
     private Edicion edicion;
+
+    @Column(length = 50)
+    private String representante;
+
+    @Column(length = 4000)
+    private String repertorio;
+
+    @Column(length = 120)
+    private String premio;
+
+    @Column(nullable = false)
+    private boolean publicarComponentes;
 
     public Agrupacion() {
     }
@@ -63,6 +88,13 @@ public class Agrupacion {
         this.modalidad = modalidad;
     }
 
+    public Categoria getCategoria() { return categoria; }
+    public void setCategoria(Categoria categoria) { this.categoria = categoria; }
+    public String getLocalidad() { return localidad; }
+    public void setLocalidad(String localidad) { this.localidad = localidad; }
+    public String getPena() { return pena; }
+    public void setPena(String pena) { this.pena = pena; }
+
     public String getAutorLetra() {
         return autorLetra;
     }
@@ -93,5 +125,37 @@ public class Agrupacion {
 
     public void setEdicion(Edicion edicion) {
         this.edicion = edicion;
+    }
+
+    public String getRepresentante() {
+        return representante;
+    }
+
+    public void setRepresentante(String representante) {
+        this.representante = representante;
+    }
+
+    public String getRepertorio() {
+        return repertorio;
+    }
+
+    public void setRepertorio(String repertorio) {
+        this.repertorio = repertorio;
+    }
+
+    public String getPremio() {
+        return premio;
+    }
+
+    public void setPremio(String premio) {
+        this.premio = premio;
+    }
+
+    public boolean isPublicarComponentes() {
+        return publicarComponentes;
+    }
+
+    public void setPublicarComponentes(boolean publicarComponentes) {
+        this.publicarComponentes = publicarComponentes;
     }
 }

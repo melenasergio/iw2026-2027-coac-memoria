@@ -2,6 +2,7 @@ package es.uca.iw.coac.domain;
 
 import jakarta.persistence.*;
 import java.time.LocalDate;
+import java.time.LocalTime;
 
 @Entity
 @Table(name = "sesiones")
@@ -20,9 +21,15 @@ public class Sesion {
 
     private LocalDate fecha;
 
+    @Column(nullable = false)
+    private LocalTime hora = LocalTime.of(20, 0);
+
     @ManyToOne(optional = false)
     @JoinColumn(name = "edicion_id", nullable = false)
     private Edicion edicion;
+
+    @Column(nullable = false)
+    private boolean publicada;
 
     public Sesion() {
     }
@@ -62,11 +69,22 @@ public class Sesion {
         this.fecha = fecha;
     }
 
+    public LocalTime getHora() { return hora; }
+    public void setHora(LocalTime hora) { this.hora = hora; }
+
     public Edicion getEdicion() {
         return edicion;
     }
 
     public void setEdicion(Edicion edicion) {
         this.edicion = edicion;
+    }
+
+    public boolean isPublicada() {
+        return publicada;
+    }
+
+    public void setPublicada(boolean publicada) {
+        this.publicada = publicada;
     }
 }
