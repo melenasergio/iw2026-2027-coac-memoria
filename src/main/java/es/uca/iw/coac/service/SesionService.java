@@ -1,34 +1,67 @@
 package es.uca.iw.coac.service;
 
-import es.uca.iw.coac.domain.Edicion;
-import es.uca.iw.coac.domain.Sesion;
-import es.uca.iw.coac.repository.SesionRepository;
+import es.uca.iw.coac.domain.*;
+import es.uca.iw.coac.repository.*;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
-
+import org.springframework.transaction.annotation.Transactional;
+import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.List;
+import static es.uca.iw.coac.service.Reglas.*;
 
 @Service
+@PreAuthorize("hasRole('ADMIN')")
+@Transactional(readOnly = true)
 public class SesionService {
+    private final Programacion programa;
+    private final SesionRepository sesiones;
+    private final ActuacionRepository actuaciones;
+    private final PuntuacionRepository votos;
 
-    private final SesionRepository sesionRepository;
-
-    public SesionService(SesionRepository sesionRepository) {
-        this.sesionRepository = sesionRepository;
+    public SesionService(Programacion programa, SesionRepository sesiones,
+                         ActuacionRepository actuaciones, PuntuacionRepository votos) {
+        this.programa = programa;
+        this.sesiones = sesiones;
+        this.actuaciones = actuaciones;
+        this.votos = votos;
     }
 
-    public List<Sesion> findAll() {
-        return sesionRepository.findAll();
+    public List<Sesion> listar() {
+        return sesiones.findAllByOrderByFechaAscHoraAscIdAsc();
     }
 
-    public List<Sesion> findByEdicion(Edicion edicion) {
-        return sesionRepository.findByEdicion(edicion);
+    @Transactional
+    public Sesion guardar(Long id, Long edicion, String titulo, Fase fase, LocalDate fecha, LocalTime hora) {
+        exigir(fase != null && fecha != null && hora != null, "Selecciona fase, fecha y hora.");
+        Edicion e = programa.bloquear(edicion);
+        Sesion s = id == null ? new Sesion() : sesiones.findById(id).orElseThrow(Reglas::ausente);
+        if (id != null) {
+            exigir(s.getEdicion().getId().equals(edicion), "La edición no se puede cambiar.");
+            exigir(!s.isPublicada() && !votos.existsByActuacionSesionId(id), "La sesión ya tiene puntuaciones.");
+        }
+        s.setNombre(nombre(titulo));
+        s.setEdicion(e);
+        s.setFase(fase);
+        s.setFecha(fecha);
+        s.setHora(hora.withSecond(0).withNano(0));
+        return sesiones.save(s);
     }
 
-    public Sesion save(Sesion sesion) {
-        return sesionRepository.save(sesion);
+    @Transactional
+    public void publicar(Long id) {
+        Sesion s = programa.editable(id);
+        exigir(s.getEdicion().getEstado() == EstadoEdicion.EN_CURSO, "La edición debe estar en curso.");
+        long total = actuaciones.countBySesionId(id);
+        exigir(total > 0 && total == votos.actuacionesPuntuadas(id),
+                "Cada actuación necesita al menos una puntuación.");
+        s.setPublicada(true);
     }
 
-    public void delete(Sesion sesion) {
-        sesionRepository.delete(sesion);
+    @Transactional
+    public void eliminar(Long id) {
+        Sesion s = programa.editable(id);
+        exigir(!actuaciones.existsBySesionId(id), "La sesión tiene actuaciones.");
+        sesiones.delete(s);
     }
 }
