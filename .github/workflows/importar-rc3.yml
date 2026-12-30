@@ -1,0 +1,53 @@
+name: Importación temporal RC3
+on:
+  push:
+    branches: ['feature/integracion-rc3']
+    paths: ['.github/workflows/importar-rc3.yml']
+permissions:
+  contents: write
+concurrency:
+  group: importar-rc3
+  cancel-in-progress: false
+jobs:
+  importar:
+    if: github.actor == 'codpicker' && github.ref == 'refs/heads/feature/integracion-rc3'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verificar e importar el paquete aprobado
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, subprocess, zipfile
+          from pathlib import Path, PurePosixPath
+          archive = Path('coac-rc3-import.zip')
+          expected = 'a7e49a51760cbf7d17411fd7b66c4a06e1906955bb7409142bba4f6a35f75f33'
+          assert hashlib.sha256(archive.read_bytes()).hexdigest() == expected, 'Paquete incorrecto'
+          with zipfile.ZipFile(archive) as z:
+              names = z.namelist()
+              assert len(names) == len(set(names)) == 78 and z.testzip() is None
+              for name in names:
+                  p = PurePosixPath(name)
+                  assert not p.is_absolute() and '..' not in p.parts and '.git' not in p.parts
+                  assert not name.startswith('.github/') and not name.startswith('data/') and not name.startswith('target/') and not name.startswith('privado/')
+                  assert not z.getinfo(name).is_dir()
+              tracked = subprocess.check_output(['git', 'ls-files', '-z']).decode().split(chr(0))
+              keep = set(names) | {'.github/workflows/importar-rc3.yml'}
+              obsolete = [p for p in tracked if p and p not in keep]
+              if obsolete:
+                  subprocess.check_call(['git', 'rm', '-f', '--', *obsolete])
+              # El ZIP ya estaba abierto; extraer antes de cerrar su descriptor.
+              for name in names:
+                  target = Path(name)
+                  target.parent.mkdir(parents=True, exist_ok=True)
+                  target.write_bytes(z.read(name))
+          Path('mvnw').chmod(0o755)
+          PY
+          git add -A
+          git update-index --chmod=+x mvnw
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'feat: integrar COAC Memoria RC3 y limpiar recursos generados'
+          git push origin HEAD:refs/heads/feature/integracion-rc3
